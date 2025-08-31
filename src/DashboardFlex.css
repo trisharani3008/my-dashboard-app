@@ -1,0 +1,233 @@
+:root {
+  --color-bg: #fdf6f3;
+  --color-sidebar: #f7f6f9;
+  --color-sidebar-icon: #b8b9c6;
+  --color-sidebar-icon-active: #c4b4f4;
+
+  --color-mentor-bg: #fff0d2;
+  --color-confidence-bg: #d1f4f9;
+  --color-creativity-bg: #e2dafd;
+  --color-resume-bg: #ffdcdc;
+  --color-dream-bg: #fff2a0;
+  --color-mental-bg: #e6e8ff;
+
+  --shadow-card: 0 4px 25px rgba(124, 128, 174, 0.15);
+  --border-radius: 24px;
+
+  --font-primary: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #141a2b;
+  font-family: var(--font-primary);
+  color: #333;
+}
+
+.dashboard-container {
+  display: flex;
+  width: 700px;
+  margin: 3rem auto;
+  background: var(--color-bg);
+  border-radius: 40px;
+  box-shadow: 0 5px 35px rgba(20, 30, 60, 0.3);
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 72px;
+  background: var(--color-sidebar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+  gap: 20px;
+}
+
+.sidebar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  fill: var(--color-sidebar-icon);
+  transition: fill 0.3s ease;
+}
+.sidebar-icon.active, .sidebar-icon:hover {
+  fill: var(--color-sidebar-icon-active);
+  background: #d5cafb;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 30px;
+  width: 100%;
+}
+
+.card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 30px rgba(124, 128, 174, 0.25);
+}
+
+.card-icon {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 0.7rem;
+  fill: currentColor;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.5rem 0;
+}
+
+p {
+  font-size: 0.9rem;
+  color: #555758;
+  margin: 0;
+}
+
+/* Specific card colors */
+.mentor-card {
+  background: var(--color-mentor-bg);
+  color: #604230;
+}
+
+.confidence-card {
+  background: var(--color-confidence-bg);
+  padding-bottom: 2rem;
+  color: #34535f;
+}
+
+.creativity-card {
+  background: var(--color-creativity-bg);
+  color: #5b5e9e;
+}
+
+.resume-card {
+  background: var(--color-resume-bg);
+  color: #8f5f5f;
+}
+
+.dream-card {
+  background: var(--color-dream-bg);
+  color: #665c3f;
+  justify-content: space-between;
+}
+
+.mental-card {
+  background: var(--color-mental-bg);
+  color: #3a3d9f;
+  justify-content: space-between;
+}
+
+.cb-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.emoji {
+  font-size: 2.5rem;
+}
+
+.cb-text {
+  flex: 1;
+}
+
+.confidence-text {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.progress-bar {
+  height: 10px;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.progress-bar.primary {
+  background: #9a80f9;
+  width: 80%;
+}
+
+.progress-bar.secondary {
+  background: #6ac3c3;
+  width: 65%;
+}
+
+.percent {
+  font-weight: 600;
+  font-size: 1.5rem;
+  align-self: flex-start;
+}
+
+.dream-progress {
+  height: 10px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #fcd06a, #bbde94);
+  margin-top: 1rem;
+  box-shadow: 0 2px 8px rgba(252, 208, 106, 0.5);
+}
+
+button {
+  background: #d5cafb;
+  border: none;
+  border-radius: 14px;
+  padding: 8px 18px;
+  font-weight: 600;
+  color: #423d88;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(213, 202, 251, 0.6);
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #a299dd;
+}
+
+@media (max-width: 700px) {
+  .dashboard-container {
+    flex-direction: column;
+    width: 100vw;
+    border-radius: 0;
+  }
+  .sidebar {
+    flex-direction: row;
+    width: 100%;
+    padding: 0.5rem;
+    gap: 1rem;
+  }
+  .dashboard-main {
+    padding: 1rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
